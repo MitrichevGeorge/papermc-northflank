@@ -8,6 +8,9 @@ ADD https://api.papermc.io/v2/projects/paper/versions/1.21/builds/101/downloads/
 # Принимаем EULA
 RUN echo "eula=true" > eula.txt
 
+# Копируем настройки сервера
+COPY server.properties /server/server.properties
+
 EXPOSE 25565
 
 CMD ["java", "-Xms512M", "-Xmx512M", "-jar", "paper.jar", "--nogui"]
